@@ -1,0 +1,95 @@
+{
+  "kick_impact": {
+    "subtitle": "subtitle.blockshotroulette.kick_impact",
+    "sounds": [
+      { "name": "minecraft:entity.zombie.attack_iron_door", "type": "event", "volume": 1.2, "pitch": 0.72 }
+    ]
+  },
+  "door_slam": {
+    "subtitle": "subtitle.blockshotroulette.door_slam",
+    "sounds": [
+      { "name": "minecraft:block.anvil.land", "type": "event", "volume": 0.85, "pitch": 0.65 }
+    ]
+  },
+  "door_latch": {
+    "subtitle": "subtitle.blockshotroulette.door_latch",
+    "sounds": [
+      { "name": "minecraft:block.iron_door.close", "type": "event", "volume": 1.0, "pitch": 0.75 }
+    ]
+  },
+  "hatch_open": {
+    "subtitle": "subtitle.blockshotroulette.hatch_open",
+    "sounds": [
+      { "name": "minecraft:block.iron_trapdoor.open", "type": "event", "volume": 1.0, "pitch": 0.85 }
+    ]
+  },
+  "gun_pickup": {
+    "subtitle": "subtitle.blockshotroulette.gun_pickup",
+    "sounds": [
+      { "name": "minecraft:item.armor.equip_iron", "type": "event", "volume": 0.9, "pitch": 0.8 }
+    ]
+  },
+  "shot_live": {
+    "subtitle": "subtitle.blockshotroulette.shot_live",
+    "sounds": [
+      { "name": "minecraft:entity.generic.explode", "type": "event", "volume": 1.15, "pitch": 1.35 }
+    ]
+  },
+  "shot_blank": {
+    "subtitle": "subtitle.blockshotroulette.shot_blank",
+    "sounds": [
+      { "name": "minecraft:block.dispenser.fail", "type": "event", "volume": 1.1, "pitch": 1.55 }
+    ]
+  },
+  "pump_back": {
+    "subtitle": "subtitle.blockshotroulette.pump_back",
+    "sounds": [
+      { "name": "minecraft:item.crossbow.loading_start", "type": "event", "volume": 1.0, "pitch": 0.85 }
+    ]
+  },
+  "pump_forward": {
+    "subtitle": "subtitle.blockshotroulette.pump_forward",
+    "sounds": [
+      { "name": "minecraft:item.crossbow.loading_end", "type": "event", "volume": 1.0, "pitch": 0.9 }
+    ]
+  },
+  "shell_insert": {
+    "subtitle": "subtitle.blockshotroulette.shell_insert",
+    "sounds": [
+      { "name": "minecraft:block.lever.click", "type": "event", "volume": 0.9, "pitch": 1.25 }
+    ]
+  },
+  "paper_slide": {
+    "subtitle": "subtitle.blockshotroulette.paper_slide",
+    "sounds": [
+      { "name": "minecraft:item.book.page_turn", "type": "event", "volume": 1.1, "pitch": 0.85 }
+    ]
+  },
+  "waiver_stamp": {
+    "subtitle": "subtitle.blockshotroulette.waiver_stamp",
+    "sounds": [
+      { "name": "minecraft:block.piston.contract", "type": "event", "volume": 0.95, "pitch": 0.7 }
+    ]
+  },
+  "item_use": {
+    "subtitle": "subtitle.blockshotroulette.item_use",
+    "sounds": [
+      { "name": "minecraft:item.spyglass.use", "type": "event", "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "bgm_general_release": {
+    "sounds": [
+      { "name": "blockshotroulette:bgm/general_release", "stream": true, "volume": 1.0 }
+    ]
+  },
+  "bgm_before_every_load": {
+    "sounds": [
+      { "name": "blockshotroulette:bgm/before_every_load", "stream": true, "volume": 1.0 }
+    ]
+  },
+  "bgm_before_every_load_remix": {
+    "sounds": [
+      { "name": "blockshotroulette:bgm/before_every_load_remix", "stream": true, "volume": 1.0 }
+    ]
+  }
+}

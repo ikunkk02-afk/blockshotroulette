@@ -1,0 +1,11 @@
+{
+  "type": "blockshotroulette:roulette_room",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "minecraft:the_void",
+      "layers": [],
+      "structure_overrides": []
+    }
+  }
+}
