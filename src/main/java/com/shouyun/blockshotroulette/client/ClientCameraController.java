@@ -1,11 +1,18 @@
 package com.shouyun.blockshotroulette.client;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.List;
 
+import org.jetbrains.annotations.Nullable;
+
+import net.minecraft.client.Camera;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -55,9 +62,90 @@ public final class ClientCameraController {
     // Tension ramp while opponent aims the shotgun straight at our face
     private static float dreadRamp = 0.0f;
 
+    // Optional soft-integration cache for ReplayMod / ReforgedPlayMod playback detection
+    private static boolean replayModChecked = false;
+    @Nullable
+    private static Field replayModInstanceField = null;
+    @Nullable
+    private static Method replayModGetHandlerMethod = null;
+
     private ClientCameraController() {}
 
+    /**
+     * Returns true while viewing or rendering a replay in ReplayMod / ReforgedPlayMod (or similar replay camera mods).
+     * Note: returns false during live gameplay even while recording a replay!
+     */
+    public static boolean isReplayPlayback(@Nullable Minecraft mc) {
+        if (mc == null) {
+            return false;
+        }
+        if (isReplayCameraEntity(mc.player) || isReplayCameraEntity(mc.getCameraEntity())) {
+            return true;
+        }
+        return isReplayModHandlerActive();
+    }
+
+    private static boolean isReplayCameraEntity(@Nullable Entity entity) {
+        if (entity == null) {
+            return false;
+        }
+        String className = entity.getClass().getName();
+        return className.equals("com.replaymod.replay.camera.CameraEntity")
+                || className.startsWith("com.replaymod.")
+                || className.contains("ReplayCamera");
+    }
+
+    private static boolean isReplayModHandlerActive() {
+        if (!replayModChecked) {
+            replayModChecked = true;
+            try {
+                Class<?> replayModClass = Class.forName("com.replaymod.replay.ReplayModReplay");
+                replayModInstanceField = replayModClass.getField("instance");
+                replayModGetHandlerMethod = replayModClass.getMethod("getReplayHandler");
+            } catch (Throwable ignored) {
+                replayModInstanceField = null;
+                replayModGetHandlerMethod = null;
+            }
+        }
+        if (replayModInstanceField == null || replayModGetHandlerMethod == null) {
+            return false;
+        }
+        try {
+            Object instance = replayModInstanceField.get(null);
+            return instance != null && replayModGetHandlerMethod.invoke(instance) != null;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    /**
+     * Returns true only when our 1st-person 6-DOF tabletop camera director should actively override the camera.
+     * Yields immediately to ReplayMod playback, external camera entities (Freecam / spectator), and F5 third-person!
+     */
+    public static boolean shouldControlCamera(@Nullable Minecraft mc, @Nullable Camera camera) {
+        if (mc == null || mc.player == null || mc.level == null) {
+            return false;
+        }
+        if (!isCinematicViewActive() || isReplayPlayback(mc)) {
+            return false;
+        }
+        Entity camEntity = mc.getCameraEntity();
+        if (camEntity != null && camEntity != mc.player) {
+            return false;
+        }
+        if (mc.options.getCameraType() != CameraType.FIRST_PERSON) {
+            return false;
+        }
+        if (camera != null && camera.isDetached()) {
+            return false;
+        }
+        return true;
+    }
+
     public static void startKickDoorCutscene(IntroCutscenePayload payload) {
+        if (isReplayPlayback(Minecraft.getInstance())) {
+            return;
+        }
         BlockPos door = payload.doorPos();
         BlockPos table = payload.tablePos();
         introStart = new Vec3(door.getX() + 0.5, door.getY() + 1.88, door.getZ() + 2.5);
@@ -70,10 +158,13 @@ public final class ClientCameraController {
     }
 
     public static boolean isIntroActive() {
-        return introActive;
+        return introActive && !isReplayPlayback(Minecraft.getInstance());
     }
 
     public static boolean isCinematicViewActive() {
+        if (isReplayPlayback(Minecraft.getInstance())) {
+            return false;
+        }
         return introActive || ClientGameState.isSeatedInMatch();
     }
 
@@ -119,11 +210,14 @@ public final class ClientCameraController {
 
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null) {
+        if (player == null || isReplayPlayback(mc)) {
             introActive = false;
             waiverFocus = false;
             directorActive = false;
             dreadRamp = 0.0f;
+            if (isReplayPlayback(mc)) {
+                ClientGameState.clearMatchState();
+            }
             return;
         }
 
@@ -147,13 +241,15 @@ public final class ClientCameraController {
             return;
         }
 
-        // Clamp seated look cone: allow looking up at tall bosses (-28 deg) down to all 8 near/far items (+68 deg)
-        float baseYaw = hud.localSeat() == 0 ? 180.0f : 0.0f;
-        float relYaw = Mth.wrapDegrees(player.getYRot() - baseYaw);
-        float clampedYaw = baseYaw + Mth.clamp(relYaw, -58.0f, 58.0f);
-        float clampedPitch = Mth.clamp(player.getXRot(), -28.0f, 68.0f);
-        player.setYRot(clampedYaw);
-        player.setXRot(clampedPitch);
+        // Clamp seated look cone only in 1st-person tabletop POV (never lock F5 third-person or external cameras!)
+        if (shouldControlCamera(mc, null)) {
+            float baseYaw = hud.localSeat() == 0 ? 180.0f : 0.0f;
+            float relYaw = Mth.wrapDegrees(player.getYRot() - baseYaw);
+            float clampedYaw = baseYaw + Mth.clamp(relYaw, -58.0f, 58.0f);
+            float clampedPitch = Mth.clamp(player.getXRot(), -28.0f, 68.0f);
+            player.setYRot(clampedYaw);
+            player.setXRot(clampedPitch);
+        }
 
         // Build dread ramp while opponent holds shotgun aimed at us
         GamePhase phase = GamePhase.byOrdinal(hud.phaseOrdinal());
@@ -166,13 +262,14 @@ public final class ClientCameraController {
     }
 
     public static void onRenderHand(RenderHandEvent event) {
-        if (isCinematicViewActive()) {
+        if (shouldControlCamera(Minecraft.getInstance(), null)) {
             event.setCanceled(true);
         }
     }
 
     public static void onComputeFov(ViewportEvent.ComputeFov event) {
-        if (!isCinematicViewActive()) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!shouldControlCamera(mc, event.getCamera())) {
             return;
         }
         // CRITICAL: In NeoForge 1.21.1, Camera.setup() calls setPosition(entityEye) AFTER ComputeCameraAngles!
@@ -185,7 +282,6 @@ public final class ClientCameraController {
         // Full compatibility with Magnifier / Zoom mods (WI Zoom, Just Zoom, Zoomify, OK Zoomer, Zume, Spyglass):
         // Registered at EventPriority.HIGH so post-event zoom mods scale our wide-angle FOV naturally,
         // AND if a Mixin or HIGHEST-priority zoom mod already reduced event.getFOV(), preserve its exact zoom ratio!
-        Minecraft mc = Minecraft.getInstance();
         double baseVanillaFov = Math.max(30.0, mc.options.fov().get());
         double incomingFov = event.getFOV();
         double renderedFov = getCurrentRenderedFov();
@@ -199,7 +295,8 @@ public final class ClientCameraController {
     public static void onComputeCameraAngles(ViewportEvent.ComputeCameraAngles event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.level == null) {
+        if (!shouldControlCamera(mc, event.getCamera())) {
+            directorActive = false;
             return;
         }
 

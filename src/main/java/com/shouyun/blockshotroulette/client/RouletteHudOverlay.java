@@ -44,7 +44,7 @@ public final class RouletteHudOverlay {
 
     public static void render(GuiGraphics graphics, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui) {
+        if (mc.player == null || mc.options.hideGui || ClientCameraController.isReplayPlayback(mc)) {
             return;
         }
         int width = graphics.guiWidth();

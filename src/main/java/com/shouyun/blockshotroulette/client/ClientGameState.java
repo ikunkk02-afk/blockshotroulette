@@ -46,6 +46,10 @@ public final class ClientGameState {
     private ClientGameState() {}
 
     public static void updateHud(TableHudSyncPayload payload) {
+        if (ClientCameraController.isReplayPlayback(Minecraft.getInstance())) {
+            clearMatchState();
+            return;
+        }
         latestHud = payload;
         lastHudUpdateMs = System.currentTimeMillis();
         String msg = payload.statusMessage() == null ? "" : payload.statusMessage();
@@ -58,8 +62,32 @@ public final class ClientGameState {
         }
     }
 
+    public static void clearMatchState() {
+        latestHud = null;
+        lastHudUpdateMs = 0L;
+        hoveredTitle = "";
+        hoveredSub = "";
+        hoveredWorldPos = null;
+        hoveringInteractable = false;
+        localAimingSelf = false;
+        blackoutSequenceTicks = 0;
+        flashAlpha = 0.0f;
+        fovImpulse = 0.0f;
+        wakeupLurch = 0.0f;
+        chromaticGlitch = 0.0f;
+        crimsonPulse = 0.0f;
+        crtStaticBurst = 0.0f;
+        lastMessageSeq = -1;
+        crtFullText = "";
+        crtRevealStartMs = 0L;
+        crtLastTypedChars = 0;
+    }
+
     @Nullable
     public static TableHudSyncPayload getHud() {
+        if (ClientCameraController.isReplayPlayback(Minecraft.getInstance())) {
+            return null;
+        }
         if (latestHud == null || System.currentTimeMillis() - lastHudUpdateMs > 4000L) {
             return null;
         }

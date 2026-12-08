@@ -50,7 +50,7 @@ public final class ClientTableController {
         if (gunActionCooldownTicks > 0) {
             gunActionCooldownTicks--;
         }
-        if (player == null || mc.level == null) {
+        if (player == null || mc.level == null || ClientCameraController.isReplayPlayback(mc)) {
             clearHover();
             return;
         }
@@ -182,6 +182,9 @@ public final class ClientTableController {
     }
 
     public static void onInteractionClick(InputEvent.InteractionKeyMappingTriggered event) {
+        if (ClientCameraController.isReplayPlayback(Minecraft.getInstance())) {
+            return;
+        }
         if (!ClientCameraController.isCinematicViewActive()) {
             // Allow right-clicking anywhere on the full 3x3 Devil Door face (including eye-level upper half!)
             if (event.isUseItem() && tryInteractNearbyDevilDoor(event)) {

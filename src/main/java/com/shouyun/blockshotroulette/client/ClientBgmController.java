@@ -44,7 +44,7 @@ public final class ClientBgmController {
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.level == null) {
+        if (player == null || mc.level == null || ClientCameraController.isReplayPlayback(mc)) {
             stopImmediately(mc);
             return;
         }

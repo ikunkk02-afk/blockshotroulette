@@ -22,6 +22,10 @@ public final class ClientPacketHandler {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
+        if (ClientCameraController.isReplayPlayback(mc)) {
+            queuedPreMatchChoice = null;
+            return;
+        }
         if (mc.player != null && mc.level != null && mc.screen == null) {
             OpenPreMatchChoicePayload payload = queuedPreMatchChoice;
             queuedPreMatchChoice = null;
@@ -31,17 +35,27 @@ public final class ClientPacketHandler {
     }
 
     public static void handleIntroCutscene(IntroCutscenePayload payload) {
+        if (ClientCameraController.isReplayPlayback(Minecraft.getInstance())) {
+            return;
+        }
         ClientCameraController.startKickDoorCutscene(payload);
     }
 
     public static void handleOpenWaiver(OpenWaiverScreenPayload payload) {
         Minecraft mc = Minecraft.getInstance();
+        if (ClientCameraController.isReplayPlayback(mc)) {
+            return;
+        }
         ClientCameraController.focusOnWaiver(true);
         mc.setScreen(new WaiverSignScreen(payload.tablePos(), payload.waiverEntityId(), payload.defaultName()));
     }
 
     public static void handleOpenPreMatchChoice(OpenPreMatchChoicePayload payload) {
         Minecraft mc = Minecraft.getInstance();
+        if (ClientCameraController.isReplayPlayback(mc)) {
+            queuedPreMatchChoice = null;
+            return;
+        }
         if (mc.screen instanceof ReceivingLevelScreen || mc.level == null) {
             queuedPreMatchChoice = payload;
             return;
@@ -52,10 +66,17 @@ public final class ClientPacketHandler {
     }
 
     public static void handleHudSync(TableHudSyncPayload payload) {
+        if (ClientCameraController.isReplayPlayback(Minecraft.getInstance())) {
+            ClientGameState.clearMatchState();
+            return;
+        }
         ClientGameState.updateHud(payload);
     }
 
     public static void handleScreenEffect(ScreenEffectPayload payload) {
+        if (ClientCameraController.isReplayPlayback(Minecraft.getInstance())) {
+            return;
+        }
         switch (payload.effectType()) {
             case ScreenEffectPayload.EFFECT_RECOIL -> {
                 ClientCameraController.addShake(payload.intensity() * 1.65f);
