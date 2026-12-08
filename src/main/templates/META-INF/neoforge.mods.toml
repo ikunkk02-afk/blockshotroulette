@@ -36,7 +36,7 @@ displayName="${mod_name}" #mandatory
 displayURL="https://github.com/ikunkk02-afk/blockshotroulette" #optional
 
 # A file name (in the root of the mod JAR) containing a logo for display
-#logoFile="examplemod.png" #optional
+logoFile="logo.png" #optional
 
 # A text field displayed in the mod UI
 #credits="" #optional
@@ -46,7 +46,15 @@ authors="寿云"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Blockshot Roulette - Buckshot Roulette 3D tabletop gameplay in Minecraft with friends and Bosses.
+将《Buckshot Roulette（恶魔轮盘）》的全 3D 沉浸式桌面心理博弈带入 Minecraft 1.21.1！
+支持与好友 1v1 PvP，或拉上末影龙、凋灵、监守者及任意敌对生物坐上恶魔赌桌展开生死对决。
+
+核心特性：
+- 全 3D GeckoLib 桌面演出：恶魔赌桌（CRT 生命监视器 / 道具盒 / 弹壳托盘）、恶魔之门踹门过场、3D 霰弹枪动作与 3D 实时手绘/打字生死状签署台；
+- 8 种 3D 战术道具：望远镜、迷你牛奶桶、下界合金手锯、铁锁链手铐、金苹果、红石逆转器、窃取末影珍珠、迷你不死图腾；
+- 普通对赌 & 死亡对决（恶魔兴奋剂）、F7 一键快速开局、专属恶魔密室维度，并兼容 F5 第三人称与 ReplayMod / ReforgedPlayMod 录像回放。
+
+Bring full 3D Buckshot Roulette tabletop gameplay into Minecraft 1.21.1 (NeoForge + GeckoLib 4) with 8 tactical 3D items, 3D waiver signing, Boss contracts, Death Duel stakes, and 2-player PvP.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.

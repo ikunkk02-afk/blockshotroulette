@@ -1,14 +1,20 @@
-# Blockshot Roulette（恶魔轮盘）
+<p align="center">
+  <img src="art/icon.png" width="180" alt="Blockshot Roulette Logo" />
+</p>
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62B47A?logo=minecraft&logoColor=white)](https://www.minecraft.net/)
-[![NeoForge](https://img.shields.io/badge/NeoForge-21.1.268+-D96B27)](https://neoforged.net/)
-[![GeckoLib](https://img.shields.io/badge/GeckoLib-4.7+-4A90E2)](https://github.com/bernie-g/geckolib)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+<h1 align="center">Blockshot Roulette（恶魔轮盘）</h1>
 
-将《Buckshot Roulette（恶魔轮盘）》的 3D 沉浸式桌面心理博弈带入 Minecraft 1.21.1！  
-支持与 **好友双人 PvP**，或拉上 **末影龙、凋灵、监守者及任意敌对生物** 坐上恶魔赌桌展开生死对决。
+<p align="center">
+  <a href="https://www.minecraft.net/"><img src="https://img.shields.io/badge/Minecraft-1.21.1-62B47A?logo=minecraft&logoColor=white" alt="Minecraft" /></a>
+  <a href="https://neoforged.net/"><img src="https://img.shields.io/badge/NeoForge-21.1.268+-D96B27" alt="NeoForge" /></a>
+  <a href="https://github.com/bernie-g/geckolib"><img src="https://img.shields.io/badge/GeckoLib-4.7+-4A90E2" alt="GeckoLib" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+</p>
 
-> **Blockshot Roulette** brings full 3D *Buckshot Roulette* tabletop gameplay into Minecraft 1.21.1 (NeoForge) with GeckoLib 4 animations, 8 tabletop tactical items, 3D waiver signing, Boss contracts, Death Duel stakes, and 2-player PvP.
+将《Buckshot Roulette（恶魔轮盘）》的全 3D 沉浸式桌面心理博弈完整带入 **Minecraft 1.21.1（NeoForge）**！  
+你可以随时与 **好友展开 1v1 PvP**，或用恶魔生死契约拉上 **末影龙、凋灵、监守者及任意敌对生物** 坐上恶魔赌桌，在实弹与空包弹之间进行高风险生死博弈。
+
+> **Blockshot Roulette** brings full 3D *Buckshot Roulette* tabletop gameplay into Minecraft 1.21.1 (NeoForge) with GeckoLib 4 animations, 8 tabletop tactical items, 3D waiver signing, Boss contracts, Death Duel stakes, 2-player PvP, and ReplayMod / third-person camera compatibility.
 
 ---
 
@@ -17,7 +23,8 @@
 - **全 3D 沉浸式桌面演出（GeckoLib 4）**
   - 3D 恶魔赌桌（嵌入式 CRT 生命值监视器、弹开式道具供给盒、弹壳托盘）与 6-DOF 运镜镜头；
   - 恶魔之门踹门过场、3D 霰弹枪拿取 / 瞄准对手 / 自瞄 / 击发 / 拉栓退壳动画与完整音效、动态 BGM；
-  - **纯 3D 生死状签署台**：无模糊遮罩，支持直接在 3D 热敏纸面上打字输入或鼠标左键手绘签名并按印立契。
+  - **纯 3D 生死状签署台**：无模糊遮罩，支持直接在 3D 热敏纸面上打字输入或鼠标左键手绘签名并按印立契；
+  - **回放与自由视角兼容**：原生兼容 ReplayMod / ReforgedPlayMod 录像回放及 F5 第三人称视角，方便录制与二次创作。
 - **Boss / 怪物对赌 & 好友 PvP**
   - **一键快速开局**：默认按下 **`F7`**（可在按键绑定中修改）即可对附近的 Boss、敌对生物或好友直接开局；
   - **恶魔生死契约**：右键锁定世界中的末影龙、凋灵、监守者或任意敌对生物，再右键赌桌请其入座；潜行+右键可切换内置预设对手（恶魔庄家 / 末影龙 / 凋灵 / 监守者 / 深渊强敌）；
